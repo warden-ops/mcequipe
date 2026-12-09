@@ -139,7 +139,8 @@ module.exports = async function handler(req, res) {
     send(res, 415, { ok: false, error: 'content_type' }, origin); return;
   }
 
-  const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();
+  // Derriere nginx : X-Real-IP (fixe par nginx). X-Forwarded-For est ignore car le client peut le forger.
+  const ip = String(req.headers['x-real-ip'] || req.socket?.remoteAddress || '').trim();
   if (rateLimited(ip)) { send(res, 429, { ok: false, error: 'rate_limited' }, origin); return; }
 
   let p;
