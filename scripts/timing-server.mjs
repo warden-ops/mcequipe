@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const leadHandler = require('../api/lead.js');
+const infolettreHandler = require('../api/infolettre.js');
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const port = Number(process.env.PORT || 4173);
@@ -49,6 +50,11 @@ const server = createServer(async (req, res) => {
 
   if (url.pathname === '/api/lead' || url.pathname === '/mcequipe/api/lead') {
     await leadHandler(req, res);
+    return;
+  }
+
+  if (url.pathname === '/api/infolettre') {
+    await infolettreHandler(req, res);
     return;
   }
 

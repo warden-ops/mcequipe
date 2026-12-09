@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Merci, votre abonnement est confirmé | MC Équipe</title>
-  <meta name="description" content="Votre abonnement à l'infolettre du marché immobilier de MC Équipe est confirmé.">
+  <title>Merci, votre inscription est enregistrée | MC Équipe</title>
+  <meta name="description" content="Votre inscription aux publications mensuelles de MC Équipe est enregistrée.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,10 +147,9 @@
     <p class="mention">MC Équipe | eXp Agence Immobilière | eXp Luxury</p>
   </header>
   <main>
-    <h1 class="heading">Merci, votre abonnement est confirmé</h1>
-    <p>Merci. Votre abonnement à l'infolettre du marché immobilier de MC Équipe est maintenant confirmé.</p>
-    <p>Chaque mois, vous recevrez un résumé clair des chiffres officiels pour la région de Québec, ce qu'ils veulent dire pour vous, et des nouvelles des marchés étrangers que nos clients nous demandent le plus.</p>
-    <p>Vous pourrez vous désabonner à tout moment, grâce au lien au bas de chaque numéro.</p>
+    <h1 class="heading">Merci, votre inscription est enregistrée</h1>
+    <p id="nl-what">Merci. Vous recevrez nos publications mensuelles par courriel.</p>
+    <p>Vous pouvez vous désabonner à tout moment, grâce au lien au bas de chaque envoi ou en écrivant à <a href="mailto:info@mcequipe.com">info@mcequipe.com</a>.</p>
     <a class="cta" href="https://mcequipe.ca">Retourner à mcequipe.ca</a>
   </main>
   <footer>
@@ -163,7 +162,18 @@
     <p class="brand-line">MC Équipe | eXp Agence Immobilière | eXp Luxury</p>
     <p><a href="https://mcequipe.ca">mcequipe.ca</a></p>
     <p class="address">eXp Agence immobilière, 1111, boul. Dr-Frederik-Philips, bureau 601, Saint-Laurent (Québec) H4M 2X6</p>
-    <p class="fine">Infolettre du marché immobilier MC Équipe</p>
+    <p class="fine">Infolettres MC Équipe</p>
   </footer>
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search).get('p');
+      var t = {
+        marche: 'Merci. Vous recevrez l\u2019infolettre du marché immobilier de MC Équipe chaque mois, avec les chiffres officiels pour la région de Québec, ce qu\u2019ils veulent dire pour vous et des nouvelles des marchés étrangers.',
+        guide: 'Merci. Vous recevrez le guide d\u2019actualité financière et hypothécaire de MC Équipe chaque mois.',
+        both: 'Merci. Vous recevrez l\u2019infolettre du marché immobilier et le guide d\u2019actualité financière et hypothécaire de MC Équipe chaque mois.'
+      };
+      if (t[p]) document.getElementById('nl-what').textContent = t[p];
+    })();
+  </script>
 </body>
 </html>
